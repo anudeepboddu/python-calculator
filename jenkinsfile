@@ -8,7 +8,7 @@ stages {
                 branches: [[name: '*/main']],
                 extensions: [],
                 userRemoteConfigs: [[
-                    credentialsId: 'PythonJenkinsDemo',
+                    credentialsId: 'GitHub-Cred',
                     url: 'https://github.com/anudeepboddu/python-calculator.git'
                 ]]
             )
