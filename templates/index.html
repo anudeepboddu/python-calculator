@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-900 to-indigo-950 flex items-center justify-center p-4">
+
+    <div class="w-full max-w-sm bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-2xl">
+
+        <h1 class="text-3xl font-bold text-white text-center mb-2">
+            Calculator
+        </h1>
+
+        <p class="text-gray-300 text-center mb-6">
+            Python Flask Calculator
+        </p>
+
+        <input
+            type="number"
+            id="num1"
+            placeholder="Enter first number"
+            class="w-full p-4 mb-4 rounded-xl bg-slate-800 text-white border border-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        >
+
+        <select
+            id="operator"
+            class="w-full p-4 mb-4 rounded-xl bg-slate-800 text-white border border-slate-600"
+        >
+            <option value="+">Addition (+)</option>
+            <option value="-">Subtraction (-)</option>
+            <option value="*">Multiplication (*)</option>
+            <option value="/">Division (/)</option>
+        </select>
+
+        <input
+            type="number"
+            id="num2"
+            placeholder="Enter second number"
+            class="w-full p-4 mb-5 rounded-xl bg-slate-800 text-white border border-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        >
+
+        <button
+            onclick="calculate()"
+            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl transition duration-300 shadow-lg"
+        >
+            Calculate
+        </button>
+
+        <div class="mt-6 bg-slate-800 rounded-xl p-5 text-center">
+            <p class="text-gray-400 text-sm mb-2">Result</p>
+            <h2 id="result" class="text-3xl font-bold text-green-400">
+                0
+            </h2>
+        </div>
+
+        <p id="error" class="text-red-400 text-center mt-4"></p>
+
+    </div>
+
+    <script>
+        async function calculate() {
+            const num1 = document.getElementById("num1").value;
+            const num2 = document.getElementById("num2").value;
+            const operator = document.getElementById("operator").value;
+
+            const resultElement = document.getElementById("result");
+            const errorElement = document.getElementById("error");
+
+            errorElement.textContent = "";
+
+            if (num1 === "" || num2 === "") {
+                errorElement.textContent = "Please enter both numbers";
+                return;
+            }
+
+            try {
+                const response = await fetch("/calculate", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        num1: num1,
+                        num2: num2,
+                        operator: operator
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Calculation failed");
+                }
+
+                resultElement.textContent = data.result;
+
+            } catch (error) {
+                errorElement.textContent = error.message;
+            }
+        }
+    </script>
+
+</body>
+</html>
