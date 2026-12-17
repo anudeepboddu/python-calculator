@@ -1,4 +1,5 @@
-pipeline { agent { label 'Agent 2' }
+pipeline { 
+    agent any
 
 stages {
 
